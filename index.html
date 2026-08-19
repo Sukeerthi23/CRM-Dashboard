@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Friends of Finance - Community Activity CRM</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+  <!-- Top Action Header -->
+  <header class="top-header">
+    <div class="brand-wrapper">
+      <div class="brand-logo">
+        <svg class="logo-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L3 7V11C3 16.55 7.16 21.74 12 23C16.84 21.74 21 16.55 21 11V7L12 2Z" fill="url(#shield-grad)" stroke="#818cf8" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M8 14L11 11L13 13L16 9" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M16 12V9H13" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="shield-grad" x1="3" y1="2" x2="21" y2="23" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#6366f1"/>
+              <stop offset="1" stop-color="#4338ca"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>FoF</span>
+      </div>
+      <div>
+        <div class="header-title">
+          <h1>Friends of Finance CRM</h1>
+          <span id="db-status-badge" class="db-badge">🟢 Loading...</span>
+        </div>
+        <div style="font-size: 0.8rem; color: var(--text-muted);">Growth Squad Community Activity Dashboard</div>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button class="btn btn-secondary" onclick="exportToCSV()" title="Export current members to CSV spreadsheet">
+        📥 Export CSV
+      </button>
+      <button class="btn btn-secondary" onclick="openHelpModal()">
+        ❓ Help & Safeguards
+      </button>
+      <button class="btn btn-primary" onclick="openAddMemberModal()">
+        + Add New Member
+      </button>
+    </div>
+  </header>
+
+  <!-- Motto Banner -->
+  <div class="motto-banner">
+    <div class="motto-text">
+      <h2>"Real finance work. Shared openly."</h2>
+      <p>Authoritative Community Activity Management System for Friends of Finance Members</p>
+    </div>
+    <div class="banner-tag">TASK 3 DEPLOYED SYSTEM</div>
+  </div>
+
+  <!-- Metrics Cards Grid -->
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-header">
+        <span>TOTAL MEMBERS</span>
+        <div class="metric-icon">👥</div>
+      </div>
+      <div class="metric-value" id="metric-total">16</div>
+      <div class="metric-sub">Fictional member dataset</div>
+    </div>
+
+    <div class="metric-card">
+      <div class="metric-header">
+        <span>NEWLY JOINED</span>
+        <div class="metric-icon">✨</div>
+      </div>
+      <div class="metric-value" id="metric-new" style="color: #818cf8;">3</div>
+      <div class="metric-sub">Joined within 14 days</div>
+    </div>
+
+    <div class="metric-card">
+      <div class="metric-header">
+        <span>HIGHLY ACTIVE</span>
+        <div class="metric-icon">🔥</div>
+      </div>
+      <div class="metric-value" id="metric-high" style="color: #c084fc;">3</div>
+      <div class="metric-sub">5+ activities or active &lt; 7 days</div>
+    </div>
+
+    <div class="metric-card">
+      <div class="metric-header">
+        <span>AT RISK / DORMANT</span>
+        <div class="metric-icon">⚠️</div>
+      </div>
+      <div class="metric-value" id="metric-atrisk" style="color: #fbbf24;">5</div>
+      <div class="metric-sub">Inactive &gt; 14 days (Action needed)</div>
+    </div>
+
+    <div class="metric-card">
+      <div class="metric-header">
+        <span>COMMERCIAL SIGNALS</span>
+        <div class="metric-icon">🚩</div>
+      </div>
+      <div class="metric-value" id="metric-commercial" style="color: #f87171;">1</div>
+      <div class="metric-sub">Separated from score (Human review)</div>
+    </div>
+  </div>
+
+  <!-- Tabs Navigation & Search Toolbar -->
+  <div class="toolbar">
+    <div class="tabs-group">
+      <button class="nav-tab active" data-tab="all">All Members</button>
+      <button class="nav-tab" data-tab="newly-joined">Newly Joined</button>
+      <button class="nav-tab" data-tab="highly-active">Highly Active</button>
+      <button class="nav-tab" data-tab="at-risk">At Risk / Dormant</button>
+      <button class="nav-tab" data-tab="follow-up">Follow-Up View</button>
+    </div>
+
+    <div style="display: flex; gap: 0.75rem; flex: 1; justify-content: flex-end;">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" class="search-input" placeholder="Search by name, company, or role...">
+      </div>
+
+      <select id="space-filter" class="filter-select">
+        <option value="all">All FoF Spaces</option>
+        <option value="Ask Finance Peers">Ask Finance Peers</option>
+        <option value="Finance Workflows">Finance Workflows</option>
+        <option value="Tools & Systems">Tools & Systems</option>
+        <option value="Career & Compensation">Career & Compensation</option>
+        <option value="Say Hello">Say Hello</option>
+        <option value="Interviews & Stories">Interviews & Stories</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Table Card -->
+  <div class="table-card">
+    <div class="table-wrapper">
+      <table class="members-table">
+        <thead>
+          <tr>
+            <th>MEMBER & ROLE</th>
+            <th>ACTIVITY STATE</th>
+            <th>PRIMARY SPACE</th>
+            <th>LAST ACTIVE</th>
+            <th>ASSIGNED OWNER</th>
+            <th>NEXT ACTION</th>
+            <th>ACTIONS</th>
+          </tr>
+        </thead>
+        <tbody id="members-tbody">
+          <!-- Dynamically populated -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- ================= MODALS ================= -->
+
+<!-- Add Member Modal -->
+<div class="modal-overlay" id="add-member-modal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div class="modal-title">Add New Member</div>
+      <button class="close-btn btn-modal-close">&times;</button>
+    </div>
+    <form id="add-member-form">
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" id="add-name" class="form-control" required placeholder="e.g. Vikram Seth">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" id="add-email" class="form-control" required placeholder="e.g. vikram@company.com">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Current Role</label>
+            <input type="text" id="add-role" class="form-control" required placeholder="e.g. Director of Finance">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Company Name</label>
+            <input type="text" id="add-company" class="form-control" required placeholder="e.g. Acme Corp">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Primary FoF Space</label>
+            <select id="add-space" class="form-control">
+              <option value="Say Hello">Say Hello</option>
+              <option value="Ask Finance Peers">Ask Finance Peers</option>
+              <option value="Finance Workflows">Finance Workflows</option>
+              <option value="Tools & Systems">Tools & Systems</option>
+              <option value="Career & Compensation">Career & Compensation</option>
+              <option value="Interviews & Stories">Interviews & Stories</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Assigned Owner</label>
+            <select id="add-owner" class="form-control">
+              <option value="Community Manager (Kash)">Community Manager (Kash)</option>
+              <option value="Growth Squad Lead">Growth Squad Lead</option>
+              <option value="Unassigned">Unassigned</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Initial Next Action</label>
+          <input type="text" id="add-action" class="form-control" placeholder="e.g. Send onboarding welcome email">
+        </div>
+
+        <div class="form-group" style="background: rgba(244,63,94,0.08); padding: 0.85rem; border-radius: 8px; border: 1px solid rgba(244,63,94,0.3);">
+          <label style="display: flex; align-items: center; gap: 0.5rem; color: #f87171; font-weight: 600; font-size: 0.85rem; cursor: pointer;">
+            <input type="checkbox" id="add-commercial"> Flag Commercial Signal (Requires Human Review)
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-modal-close">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Member</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Edit Member Modal -->
+<div class="modal-overlay" id="edit-member-modal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div class="modal-title">Edit Member Profile</div>
+      <button class="close-btn btn-modal-close">&times;</button>
+    </div>
+    <form id="edit-member-form">
+      <input type="hidden" id="edit-id">
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" id="edit-name" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Current Role</label>
+            <input type="text" id="edit-role" class="form-control" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Company Name</label>
+            <input type="text" id="edit-company" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Activity State</label>
+            <select id="edit-state" class="form-control">
+              <option value="Newly joined">Newly joined</option>
+              <option value="Active">Active</option>
+              <option value="Highly active">Highly active</option>
+              <option value="At risk">At risk</option>
+              <option value="Dormant">Dormant</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Primary FoF Space</label>
+            <select id="edit-space" class="form-control">
+              <option value="Say Hello">Say Hello</option>
+              <option value="Ask Finance Peers">Ask Finance Peers</option>
+              <option value="Finance Workflows">Finance Workflows</option>
+              <option value="Tools & Systems">Tools & Systems</option>
+              <option value="Career & Compensation">Career & Compensation</option>
+              <option value="Interviews & Stories">Interviews & Stories</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Assigned Owner</label>
+            <select id="edit-owner" class="form-control">
+              <option value="Community Manager (Kash)">Community Manager (Kash)</option>
+              <option value="Growth Squad Lead">Growth Squad Lead</option>
+              <option value="Unassigned">Unassigned</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Assigned Next Action</label>
+          <input type="text" id="edit-action" class="form-control">
+        </div>
+
+        <div class="form-group" style="background: rgba(244,63,94,0.08); padding: 0.85rem; border-radius: 8px; border: 1px solid rgba(244,63,94,0.3);">
+          <label style="display: flex; align-items: center; gap: 0.5rem; color: #f87171; font-weight: 600; font-size: 0.85rem; cursor: pointer;">
+            <input type="checkbox" id="edit-commercial"> Commercial Signal Flagged
+          </label>
+          <textarea id="edit-commercial-notes" class="form-control" style="margin-top: 0.5rem; height: 60px;"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-modal-close">Cancel</button>
+        <button type="submit" class="btn btn-primary">Update Member</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Member Detail Modal -->
+<div class="modal-overlay" id="member-detail-modal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="detail-name">Member Name</div>
+        <div style="font-size: 0.8rem; color: var(--text-muted);" id="detail-role-company">Role & Company</div>
+      </div>
+      <button class="close-btn btn-modal-close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div style="display: flex; gap: 1rem; margin-bottom: 1.25rem;">
+        <div style="flex: 1; background: var(--bg-app); padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border-color);">
+          <div style="font-size: 0.7rem; color: var(--text-muted);">STATE</div>
+          <div id="detail-state" style="font-weight: 700; color: var(--primary);">Active</div>
+        </div>
+        <div style="flex: 1; background: var(--bg-app); padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border-color);">
+          <div style="font-size: 0.7rem; color: var(--text-muted);">PRIMARY SPACE</div>
+          <div id="detail-space" style="font-weight: 700;">Finance Workflows</div>
+        </div>
+        <div style="flex: 1; background: var(--bg-app); padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border-color);">
+          <div style="font-size: 0.7rem; color: var(--text-muted);">OWNER</div>
+          <div id="detail-owner" style="font-weight: 700;">Community Manager</div>
+        </div>
+      </div>
+
+      <div id="detail-commercial-box" style="display:none; margin-bottom: 1rem; background: rgba(244,63,94,0.08); border: 1px solid rgba(244,63,94,0.3); padding: 0.75rem; border-radius: 8px; font-size: 0.8rem; color: #f87171;">
+      </div>
+
+      <div style="margin-bottom: 1.25rem; background: var(--primary-light); padding: 0.85rem; border-radius: 8px; border: 1px solid var(--border-highlight);">
+        <div style="font-size: 0.75rem; font-weight: 700; color: #818cf8;">ASSIGNED NEXT ACTION</div>
+        <div id="detail-next-action" style="font-size: 0.9rem; font-weight: 600;">Send activation message</div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+        <div style="font-weight: 700; font-size: 0.9rem;">Activity History Timeline</div>
+        <button class="btn btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.75rem;" onclick="openLogActivityModal()">Record Activity</button>
+      </div>
+
+      <div id="detail-timeline" class="timeline"></div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" onclick="openAiDrawer(selectedMemberId)">✨ AI Insights</button>
+      <button type="button" class="btn btn-secondary btn-modal-close">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Log Activity Modal -->
+<div class="modal-overlay" id="log-activity-modal">
+  <div class="modal-card" style="max-width: 500px;">
+    <div class="modal-header">
+      <div class="modal-title">Record Activity</div>
+      <button class="close-btn btn-modal-close">&times;</button>
+    </div>
+    <form id="log-activity-form">
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Community Space</label>
+          <select id="log-space" class="form-control">
+            <option value="Finance Workflows">Finance Workflows</option>
+            <option value="Tools & Systems">Tools & Systems</option>
+            <option value="Ask Finance Peers">Ask Finance Peers</option>
+            <option value="Career & Compensation">Career & Compensation</option>
+            <option value="Water Cooler">Water Cooler</option>
+            <option value="Say Hello">Say Hello</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Activity Type</label>
+          <select id="log-type" class="form-control">
+            <option value="Post">Original Post</option>
+            <option value="Comment">Q&A Answer / Comment</option>
+            <option value="Resource Download">Resource Download</option>
+            <option value="Event Attendance">Event Attendance</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Activity Title</label>
+          <input type="text" id="log-title" class="form-control" required placeholder="e.g. Shared 3-way matching checklist">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-modal-close">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Activity</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- AI Recommendation Modal -->
+<div class="modal-overlay" id="ai-modal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div class="modal-title">✨ AI Insights & Recommendations</div>
+      <button class="close-btn btn-modal-close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="ai-box">
+        <div class="ai-header-badge">✨ WORKING AI FEATURE • REQUIRES HUMAN REVIEW</div>
+        <div style="font-weight: 700; font-size: 1rem; margin-bottom: 0.5rem;" id="ai-member-name">Member Name</div>
+
+        <div style="font-weight:700; font-size:0.85rem; color:#818cf8; margin-top:0.75rem;">Activity & State Summary</div>
+        <div id="ai-summary-text" style="font-size:0.875rem;"></div>
+
+        <div style="font-weight:700; font-size:0.85rem; color:#818cf8; margin-top:0.75rem;">Recommended Peer Introduction</div>
+        <div id="ai-peer-text" style="font-size:0.875rem;"></div>
+
+        <div style="font-weight:700; font-size:0.85rem; color:#818cf8; margin-top:0.75rem;">Draft Personalised Activation Message</div>
+        <div id="ai-draft-text" style="background:var(--bg-app); padding:0.85rem; border-radius:6px; border:1px solid var(--border-color); font-family:monospace; font-size:0.8rem; white-space:pre-wrap; margin-top:0.25rem;"></div>
+
+        <div style="font-weight:700; font-size:0.85rem; color:#818cf8; margin-top:0.75rem;">Recommended Next Step for Owner</div>
+        <div id="ai-nextstep-text" style="font-size:0.875rem;"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-primary btn-modal-close">Close Insights</button>
+    </div>
+  </div>
+</div>
+
+<!-- Help Modal -->
+<div class="modal-overlay" id="help-modal">
+  <div class="modal-card" style="max-width: 750px;">
+    <div class="modal-header">
+      <div class="modal-title">CRM Help, State Rules & Safeguards</div>
+      <button class="close-btn btn-modal-close">&times;</button>
+    </div>
+    <div class="modal-body" style="font-size: 0.875rem; line-height: 1.6;">
+      <h3>1. Tool Architecture</h3>
+      <p>Built as a deployed web dashboard using Node.js, Express, and Vanilla CSS supporting dark glassmorphism styling and top tabbed filtering.</p>
+
+      <h3 style="margin-top: 1rem;">2. Activity-Based State Rules</h3>
+      <ul>
+        <li><strong>Newly joined:</strong> Joined &lt; 14 days ago and &lt; 3 activities.</li>
+        <li><strong>Highly active:</strong> 5+ activities in 30 days OR active &lt; 7 days with &gt; 3 activities.</li>
+        <li><strong>Active:</strong> 2 to 4 activities within 30 days.</li>
+        <li><strong>At risk:</strong> Inactive 14 to 30 days.</li>
+        <li><strong>Dormant:</strong> Inactive &gt; 30 days.</li>
+      </ul>
+
+      <h3 style="margin-top: 1rem;">3. Commercial Intent Safeguards</h3>
+      <p>Commercial inquiry signals are kept strictly separate from community engagement scores and require human growth review.</p>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-primary btn-modal-close">Close Documentation</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

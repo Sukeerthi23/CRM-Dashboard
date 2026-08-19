@@ -1,0 +1,14 @@
+{
+  "name": "friends-of-finance-crm",
+  "version": "1.0.0",
+  "description": "Friends of Finance - Community Activity CRM Dashboard (Task 3)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.22.2",
+    "mongoose": "^9.9.3"
+  }
+}
